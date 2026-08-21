@@ -32,7 +32,7 @@ public class restauranteTeste {
 
     @Test
     void deveListarRestaurantePorId() {
-        // Arrange
+
         Restaurante restauranteFake = new Restaurante(
                 15,
                 "Restaurante Teste Sabor",
@@ -44,10 +44,8 @@ public class restauranteTeste {
 
         when(repository.findById(15)).thenReturn(Optional.of(restauranteFake));
 
-        // Act
         Restaurante resultado = controller.buscarPorId(15);
 
-        // Assert
         assertNotNull(resultado);
         assertEquals("Restaurante Teste Sabor", resultado.getNome());
         verify(repository, times(1)).findById(15);
